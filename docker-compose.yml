@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgis/postgis:18-3.7
+    container_name: weihnachtsmarkt-db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: weihnachtsmarkt
+      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME:}
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devuser -d weihnachtsmarkt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
